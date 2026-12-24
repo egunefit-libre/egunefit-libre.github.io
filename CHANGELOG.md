@@ -8,6 +8,7 @@ cambio de formato que las apps anteriores no puedan abrir sube la versión mayor
 
 ### Corregido
 - El editor usa el tema claro u oscuro que eliges en los Ajustes de la app; antes seguía siempre al del sistema.
+- En pantallas táctiles, el número de los filtros de la biblioteca ya no sale pegado al nombre («Todos 114»).
 
 ## [0.9.0] - 2026-12-24
 

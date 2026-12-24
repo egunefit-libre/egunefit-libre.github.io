@@ -245,7 +245,8 @@ td.nm .lnk.ej{color:var(--ink);text-decoration:none;font-weight:700;text-align:l
 
   /* Botones, chips, pestañas y campos */
   .btn,.btn.sm{min-height:44px}
-  .chip,.fil .chip{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;font-size:14px}
+  .chip,.fil .chip{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:4px;font-size:14px}
+  .chip .x{margin-left:2px}   /* con el gap, los 6 px de siempre */
   .daytabs button{min-height:44px;padding:0 18px}
   .inp,textarea.inp,.pt td.nm .inp{min-height:44px;font-size:16px}
   .ico{width:44px;height:44px;font-size:18px;border-radius:8px}

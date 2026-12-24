@@ -920,9 +920,12 @@ export function iniciarMovil() {
   });
   for (const t of ["pointerup", "pointercancel"]) document.addEventListener(t, ev => { if (tira) soltarHoja(ev); });
   escucharArrastre();
-  // Barra del navegador del color de la cabecera.
-  const tema = () => document.querySelectorAll('meta[name="theme-color"]').forEach((t, i) =>
-    t.setAttribute("content", MOVIL.matches ? ["#f8f9f5", "#18231f"][i] : ["#eceee8", "#0f1714"][i]));
+  // Barra del navegador del color de la cabecera. aplicarTema (../app/tema.js) parte de data-base: con ?. por si no cargó.
+  const tema = () => {
+    document.querySelectorAll('meta[name="theme-color"]').forEach((t, i) =>
+      t.content = t.dataset.base = MOVIL.matches ? ["#f8f9f5", "#18231f"][i] : ["#eceee8", "#0f1714"][i]);
+    globalThis.aplicarTema?.(document.documentElement.dataset.tema ?? "");
+  };
   tema();
   MOVIL.addEventListener("change", tema);
 }

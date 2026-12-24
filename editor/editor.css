@@ -11,9 +11,15 @@
   --ok-text:#1d6f3a; --hot-text:#7a5900; --ctl:#76837d;
   --head:'Barlow Condensed','Arial Narrow',sans-serif; --body:'Barlow',system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root{
+/* Oscuro: el del sistema o el forzado (data-tema en <html>, ../app/tema.js), como en app.css. Los dos bloques llevan los
+   mismos tokens: si cambia uno, cambiar el otro (y los theme-color de index.html y de movil.js). */
+@media (prefers-color-scheme:dark){:root:not([data-tema="claro"]){
   --bg:#0f1714; --card:#18231f; --ink:#e8efe9; --mute:#93a39b; --line:#2a3a34;
   --accent:#3fc4a9; --accent-ink:#06201a; --hot:#f2b705; --ok:#5bd085; --warn:#fb923c; --ok-text:#5bd085; --hot-text:#f2b705; --ctl:#617a70; color-scheme:dark}}
+:root[data-tema="oscuro"]{
+  --bg:#0f1714; --card:#18231f; --ink:#e8efe9; --mute:#93a39b; --line:#2a3a34;
+  --accent:#3fc4a9; --accent-ink:#06201a; --hot:#f2b705; --ok:#5bd085; --warn:#fb923c; --ok-text:#5bd085; --hot-text:#f2b705; --ctl:#617a70; color-scheme:dark}
+:root[data-tema="claro"]{color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}

@@ -6,6 +6,9 @@ cambio de formato que las apps anteriores no puedan abrir sube la versión mayor
 
 ## [Sin publicar]
 
+### Corregido
+- El editor usa el tema claro u oscuro que eliges en los Ajustes de la app; antes seguía siempre al del sistema.
+
 ## [0.9.0] - 2026-12-24
 
 Primera versión, en beta.

@@ -22,7 +22,7 @@ import { esc, html, pon } from "../comun/html.js?v=0.5.0";
 // largo de uno corto (null si no es corto); noAbre(error, otra) pinta su pantalla si el error es suyo (true) o no
 // (false); delEditor(plan) dice si lo acaba de mandar el editor de este mismo móvil, que ya lo ha confirmado;
 // versiones: true si avisa de una versión del plan igual o anterior con otro contenido, aunque llegue sola, y quita el
-// enlace de la dirección al decidir. Con editor propio en el mismo móvil (ADR 0101): finPlan(plan), HTML del final de cada
+// enlace de la dirección al decidir; version: la que enseña Ajustes, si la app lleva la suya (si no, VERSION). Con editor propio en el mismo móvil (ADR 0101): finPlan(plan), HTML del final de cada
 // día y de Pautas, y de Ajustes; crear(), HTML de E1 sin plan, delante de llegada; otros, lo que guarda aparte de la app:
 // que(conPlan) da los textos de lo que hay y borrar() lo borra; alCambiar, frase de «Cambiar de móvil»; enSafari (ADR 0103):
 // pide() dice si, en un iPhone sin instalar y sin plan, se enseñan antes los pasos; seguir() anota «Seguir en Safari» y sigue() dice si está anotado: con o sin plan, no se repiten.
@@ -621,7 +621,7 @@ function pantallaAjustes(error) {
       <div class="row"><span>Sin conexión</span><span class="r"><span class="okc">Plan, registro y notas</span><br><span class="note">Los vídeos necesitan conexión</span></span></div>
       <div class="row" id="persistente" hidden><span>Datos protegidos del borrado</span><span></span></div>
       <div class="row"><span>Instalada</span><span class="${instalada ? "okc" : "warn"}">${instalada ? "Sí" : "No"}</span></div>
-      <div class="row"><span>Versión</span><span class="note">${VERSION}</span></div>
+      <div class="row"><span>Versión</span><span class="note">${rama.version ?? VERSION}</span></div>
     </div>`, {
     volver: () => (estado.plan ? alHistorial(0, ".aj") : pantallaPegar()),
     exportar: () => exportar(), tabla: exportarCsv, archivo: elegirArchivo, pegar: pantallaPegar,

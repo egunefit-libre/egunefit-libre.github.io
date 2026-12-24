@@ -2,22 +2,22 @@
 // pantallas están en biblioteca.js, plan.js, generar.js y, en pantalla estrecha, movil.js; aquí, el menú, el almacén (almacen.js, sobre
 // localStorage con las claves de la rama: data-claves de index.html) y las acciones que define quien monta el editor
 // (ADR 0019).
-import { $, raiz, MOVIL, ponerPintor, pintar, aviso, abrirDialogo, cerrarDialogo, desapilar, A, descargar, hoy, fecha } from "./armazon.js?v=0.5.0";
-import { ErrorPlan } from "../nucleo/formato.js?v=0.5.0";
-import { deEnlace } from "../nucleo/enlace.js?v=0.5.0";
-import { leerArchivo, leerPersonal, exportarPersonal } from "../nucleo/archivo.js?v=0.5.0";
-import { historialDe, textoSesion } from "../nucleo/estado.js?v=0.5.0";
-import { plural } from "../comun/texto.js?v=0.5.0";
-import { html, pon } from "../comun/html.js?v=0.5.0";
-import { v, ponerAlmacen, textos } from "./estado.js?v=0.5.0";
-import { pantBiblioteca, filtrarLista } from "./biblioteca.js?v=0.5.0";
-import { pantPlan, notaPlan } from "./plan.js?v=0.5.0";
-import { pantGenerar } from "./generar.js?v=0.5.0";
-import { pintarMovil, iniciarMovil, m, PADRE } from "./movil.js?v=0.5.0";
-import { ponerMiPlan, sinPlan, actualizarPie, planApp, ios } from "./movil-libre.js?v=0.5.0";
-import { alEditar } from "./entrenar.js?v=0.5.0";
-import { datosLibre } from "./almacen.js?v=0.5.0";
-import { qrDe } from "./qr.js?v=0.5.0";
+import { $, raiz, MOVIL, ponerPintor, pintar, aviso, abrirDialogo, cerrarDialogo, desapilar, A, descargar, hoy, fecha } from "./armazon.js?v=0.9.0";
+import { ErrorPlan } from "../nucleo/formato.js?v=0.9.0";
+import { deEnlace } from "../nucleo/enlace.js?v=0.9.0";
+import { leerArchivo, leerPersonal, exportarPersonal } from "../nucleo/archivo.js?v=0.9.0";
+import { historialDe, textoSesion } from "../nucleo/estado.js?v=0.9.0";
+import { plural } from "../comun/texto.js?v=0.9.0";
+import { html, pon } from "../comun/html.js?v=0.9.0";
+import { v, ponerAlmacen, textos } from "./estado.js?v=0.9.0";
+import { pantBiblioteca, filtrarLista } from "./biblioteca.js?v=0.9.0";
+import { pantPlan, notaPlan } from "./plan.js?v=0.9.0";
+import { pantGenerar } from "./generar.js?v=0.9.0";
+import { pintarMovil, iniciarMovil, m, PADRE } from "./movil.js?v=0.9.0";
+import { ponerMiPlan, sinPlan, actualizarPie, planApp, ios } from "./movil-libre.js?v=0.9.0";
+import { alEditar } from "./entrenar.js?v=0.9.0";
+import { datosLibre } from "./almacen.js?v=0.9.0";
+import { qrDe } from "./qr.js?v=0.9.0";
 
 const CLAVES = document.documentElement.dataset.claves, CLAVE = `${CLAVES}-editor`;   // la de la app y la del editor
 const datos = datosLibre(localStorage, CLAVE,

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { qrDe } from "../editor/qr.js?v=0.5.0";
+import { qrDe } from "../editor/qr.js?v=0.9.0";
 
 test("qrDe: texto corto → SVG con título accesible", () => {
   const s = String(qrDe("hola"));

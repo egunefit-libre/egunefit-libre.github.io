@@ -68,7 +68,8 @@ Para arrancarlo, probarlo o proponer cambios, [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Contacto
 - Fallos e ideas: una incidencia (*issue*) en este repositorio, que es pública.
-- Fallos de seguridad: en privado, a egunefit@gmail.com.
+- Fallos de seguridad: en privado, con un [aviso](https://github.com/egunefit-libre/egunefit-libre.github.io/security/advisories/new)
+  o a egunefit@gmail.com.
 
 ## Licencia y marca
 El código tiene licencia [MIT](LICENSE): puedes usarlo, cambiarlo y distribuirlo, también con fines comerciales,

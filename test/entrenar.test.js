@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { validarPlan, V_ESTADO } from "../nucleo/formato.js?v=0.5.0";
-import { estadoVacio, aplicarPlan } from "../nucleo/estado.js?v=0.5.0";
-import { planDeLaApp, planAPasar, alEditar, sinUsar, sinDatos, pideInstalar, seguirEnSafari, sigueEnSafari } from "../editor/entrenar.js?v=0.5.0";
-import { datosLibre } from "../editor/almacen.js?v=0.5.0";
-import { generarPlan } from "../nucleo/edicion.js?v=0.5.0";
+import { validarPlan, V_ESTADO } from "../nucleo/formato.js?v=0.9.0";
+import { estadoVacio, aplicarPlan } from "../nucleo/estado.js?v=0.9.0";
+import { planDeLaApp, planAPasar, alEditar, sinUsar, sinDatos, pideInstalar, seguirEnSafari, sigueEnSafari } from "../editor/entrenar.js?v=0.9.0";
+import { datosLibre } from "../editor/almacen.js?v=0.9.0";
+import { generarPlan } from "../nucleo/edicion.js?v=0.9.0";
 import { planEjemplo } from "./plan-ejemplo.js";
 
 // enviado: el plan de ejemplo (rev 2). Sin cambios: lo que se generaría de su revisión siguiente (rev 3). Con cambios:

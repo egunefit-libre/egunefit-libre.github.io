@@ -1,16 +1,16 @@
 // Lo propio de Libre en el editor del móvil: la barra con «Mi plan», la vuelta a la app, pasarle el plan, la pantalla sin
 // plan y el ⋯ del plan. Se suma a movil.js; lo carga libre.js, que pone aquí abrirSi, editarSi, descartarSi, guardarCopia
 // y elegirArchivo y atiende el formulario de abrir (#l-form-abrir).
-import { TOPES, ErrorPlan } from "../nucleo/formato.js?v=0.5.0";
-import { cambiarNombre, generarPlan, nombreDe } from "../nucleo/edicion.js?v=0.5.0";
-import { mismoPlan } from "../nucleo/enlace.js?v=0.5.0";
-import { plural } from "../comun/texto.js?v=0.5.0";
-import { html } from "../comun/html.js?v=0.5.0";
-import { $, hoy, fecha, pintar, abrirDialogo, cerrarDialogo, A } from "./armazon.js?v=0.5.0";
-import { almacen, bib, borrador, textos } from "./estado.js?v=0.5.0";
-import { planParaGenerar, urlDe } from "./generar.js?v=0.5.0";
-import { planDeLaApp, planAPasar, marcarDelEditor, pideInstalar, seguirEnSafari } from "./entrenar.js?v=0.5.0";
-import { PANT, PADRE, SECCIONES, acc, extra, m, barra, cabecera, hojaEnlace, sinDobleToque } from "./movil.js?v=0.5.0";
+import { TOPES, ErrorPlan } from "../nucleo/formato.js?v=0.9.0";
+import { cambiarNombre, generarPlan, nombreDe } from "../nucleo/edicion.js?v=0.9.0";
+import { mismoPlan } from "../nucleo/enlace.js?v=0.9.0";
+import { plural } from "../comun/texto.js?v=0.9.0";
+import { html } from "../comun/html.js?v=0.9.0";
+import { $, hoy, fecha, pintar, abrirDialogo, cerrarDialogo, A } from "./armazon.js?v=0.9.0";
+import { almacen, bib, borrador, textos } from "./estado.js?v=0.9.0";
+import { planParaGenerar, urlDe } from "./generar.js?v=0.9.0";
+import { planDeLaApp, planAPasar, marcarDelEditor, pideInstalar, seguirEnSafari } from "./entrenar.js?v=0.9.0";
+import { PANT, PADRE, SECCIONES, acc, extra, m, barra, cabecera, hojaEnlace, sinDobleToque } from "./movil.js?v=0.9.0";
 
 export const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
 

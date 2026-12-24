@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { datosLibre } from "../editor/almacen.js?v=0.5.0";
-import { revisarDesde, generarPlan } from "../nucleo/edicion.js?v=0.5.0";
-import { sinUsar, alEditar } from "../editor/entrenar.js?v=0.5.0";
-import { exportarPersonal, leerPersonal, leerArchivo } from "../nucleo/archivo.js?v=0.5.0";
-import { BIBLIOTECA, esBase } from "../nucleo/biblioteca.js?v=0.5.0";
+import { datosLibre } from "../editor/almacen.js?v=0.9.0";
+import { revisarDesde, generarPlan } from "../nucleo/edicion.js?v=0.9.0";
+import { sinUsar, alEditar } from "../editor/entrenar.js?v=0.9.0";
+import { exportarPersonal, leerPersonal, leerArchivo } from "../nucleo/archivo.js?v=0.9.0";
+import { BIBLIOTECA, esBase } from "../nucleo/biblioteca.js?v=0.9.0";
 import { planEjemplo } from "./plan-ejemplo.js";
 
 const CLAVE = "libre-test";

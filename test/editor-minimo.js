@@ -8,10 +8,10 @@ globalThis.matchMedia = () => ({ matches: false, addEventListener() {} });
 
 // Import dinámico tras poner los globales; mismo ?v= que los módulos entre sí (una sola copia del estado).
 const R = "../";
-export const estado = await import(R + "editor/estado.js?v=0.5.0");
-export const plan = await import(R + "editor/plan.js?v=0.5.0");
-export const movil = await import(R + "editor/movil.js?v=0.5.0");
-export const { DESCANSO } = await import(R + "nucleo/formato.js?v=0.5.0");
+export const estado = await import(R + "editor/estado.js?v=0.9.0");
+export const plan = await import(R + "editor/plan.js?v=0.9.0");
+export const movil = await import(R + "editor/movil.js?v=0.9.0");
+export const { DESCANSO } = await import(R + "nucleo/formato.js?v=0.9.0");
 
 // Crea o reinicia el almacén en memoria. enviados: { idPlan: planEnviado }.
 export function montar({ fichas = {}, borrador, enviados = {} } = {}) {

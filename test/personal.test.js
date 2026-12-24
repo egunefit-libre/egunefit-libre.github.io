@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ErrorPlan, ErrorVersion, validarPlan } from "../nucleo/formato.js?v=0.5.0";
-import { exportarPersonal, leerPersonal, leerArchivo, exportarCopia, V_PERSONAL } from "../nucleo/archivo.js?v=0.5.0";
-import { estadoVacio } from "../nucleo/estado.js?v=0.5.0";
+import { ErrorPlan, ErrorVersion, validarPlan } from "../nucleo/formato.js?v=0.9.0";
+import { exportarPersonal, leerPersonal, leerArchivo, exportarCopia, V_PERSONAL } from "../nucleo/archivo.js?v=0.9.0";
+import { estadoVacio } from "../nucleo/estado.js?v=0.9.0";
 import { planEjemplo } from "./plan-ejemplo.js";
 import { ID_MALO, OTROS_MALOS, ID_LARGO, SITIOS_PLAN } from "./ids-malos.js";
 import { PLAN_MALOS, PLAN_EDITOR_MALOS, PLAN_BUENOS, PLAN_EDITOR_BUENOS, BORRADOR_MALOS, BORRADOR_BUENOS, borradorEjemplo,

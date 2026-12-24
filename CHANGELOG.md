@@ -6,7 +6,9 @@ cambio de formato que las apps anteriores no puedan abrir sube la versión mayor
 
 ## [Sin publicar]
 
-Primera versión.
+## [0.9.0] - 2026-12-24
+
+Primera versión, en beta.
 
 ### Añadido
 - Editor, en el móvil o en el ordenador: un plan con días, bloques, ejercicios y pautas, y una biblioteca de ejercicios a

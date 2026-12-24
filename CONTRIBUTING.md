@@ -10,8 +10,8 @@ la versión de la app.
 Las incidencias son públicas: no pegues tu enlace, tu QR ni tus copias, porque llevan dentro tu plan o tu registro.
 Mejor un plan inventado que repita el fallo.
 
-**Fallos de seguridad:** no abras una incidencia. Escribe a egunefit@gmail.com y da tiempo a arreglarlo antes de
-contarlo.
+**Fallos de seguridad:** no abras una incidencia. Usa el [aviso privado](https://github.com/egunefit-libre/egunefit-libre.github.io/security/advisories/new)
+o escribe a egunefit@gmail.com, y da tiempo a arreglarlo antes de contarlo.
 
 ## Proponer un cambio
 - Si es más que un arreglo pequeño, abre antes una incidencia y lo hablamos: así no trabajas en balde.

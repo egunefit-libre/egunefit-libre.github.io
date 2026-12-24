@@ -1,8 +1,8 @@
 // QR del enlace del plan (solo Libre: lo importa libre.js, ADR 0023). Librería qrcode-generator (su dist/qrcode.mjs),
 // fijada en vendor/qrcode.js (ADR 1000): en .js porque servir.mjs no da los .mjs como JavaScript. Corrección L, la que
 // más admite (unos 2.900 caracteres): un QR en pantalla no se ensucia ni se rompe. Tamaño automático; si el enlace no cabe, la librería lanza y no hay QR.
-import qrcode from "../vendor/qrcode.js?v=0.5.0";
-import { confiar } from "../comun/html.js?v=0.5.0";
+import qrcode from "../vendor/qrcode.js?v=0.9.0";
+import { confiar } from "../comun/html.js?v=0.9.0";
 
 // El SVG del QR de texto, o null si no cabe. Guarda el último: la pantalla de generar se repinta con el mismo enlace.
 let ultimo;

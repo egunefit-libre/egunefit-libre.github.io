@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="es" data-claves="egunefit-libre">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>EguneFit · Editor</title>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eceee8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1714">
+<link rel="stylesheet" href="editor.css?v=0.5.0">
+<link rel="stylesheet" href="movil.css?v=0.5.0">
+<script type="module" src="libre.js?v=0.5.0"></script>
+
+<div id="ed" class="ed"></div>
+<div id="capa" hidden><div class="dim" data-a="cerrar"></div><div class="dlg" role="dialog" aria-modal="true"></div></div>
+<div id="aviso" role="status"></div>
+<input id="archivo" type="file" accept=".plan,.json,application/json" hidden>
+<noscript>El editor necesita JavaScript.</noscript>

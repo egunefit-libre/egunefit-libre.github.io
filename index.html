@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#eceee8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1714">
+<title>EguneFit Libre</title>
+<meta name="description" content="Monta tu plan de entreno y síguelo en el móvil. Gratis, sin cuentas ni servidores.">
+<link rel="icon" href="app/iconos/icono-192.png">
+<!-- Portada de egunefit-libre.github.io. Rutas relativas: valen aquí y en la raíz del repo abierto. -->
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(fuentes/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(fuentes/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(fuentes/barlow-condensed-700.woff2) format("woff2")}
+:root{--bg:#eceee8;--card:#f8f9f5;--ink:#15211d;--mute:#5b6a64;--line:#d5dad2;--accent:#0d6b5b;--accent-ink:#fff;
+  --head:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Barlow',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1714;--card:#18231f;--ink:#e8efe9;--mute:#93a39b;--line:#2a3a34;
+  --accent:#3fc4a9;--accent-ink:#06201a;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--body)}
+main{max-width:760px;margin:0 auto;padding:56px 20px 40px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:center;gap:14px}
+.top svg{width:56px;height:56px;flex:none}
+h1{font:700 40px/1 var(--head);text-transform:uppercase;letter-spacing:.02em;margin:0}
+.lead{font-size:20px;margin:22px 0 8px;max-width:34em}
+.sub{color:var(--mute);margin:0 0 32px;max-width:36em}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+h2{font:700 22px/1.1 var(--head);text-transform:uppercase;letter-spacing:.03em;margin:0}
+.card p{margin:0 0 8px;color:var(--mute);flex:1}
+.btn{display:grid;place-items:center;min-height:48px;border-radius:9px;background:var(--accent);color:var(--accent-ink);
+  font:700 18px var(--head);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;padding:0 16px}
+.aviso{margin:28px 0 0;font-size:15px;color:var(--mute);border-left:3px solid #f2b705;padding-left:12px}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:15px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px}
+footer a{color:var(--ink);font-weight:600;display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:600px){main{padding-top:32px}h1{font-size:34px}.lead{font-size:18px}.dos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#0d6b5b"/>
+      <path d="M38 26 H26 V74 H38 M62 26 H74 V74 H62" fill="none" stroke="#e8efe9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="50" cy="50" r="10" fill="#f2b705"/></svg>
+    <h1>EguneFit Libre</h1>
+  </div>
+  <p class="lead">Monta tu plan de entreno y síguelo en el móvil.</p>
+  <p class="sub">Gratis, sin cuentas y también sin conexión. Tu plan y tus sesiones se quedan en tus dispositivos.</p>
+
+  <div class="dos">
+    <section class="card">
+      <h2>En el móvil, todo</h2>
+      <p>Crea tu plan, síguelo día a día y apunta pesos, series y descansos. Se instala como una app.</p>
+      <a class="btn" href="app/">Abrir la app</a>
+    </section>
+    <section class="card">
+      <h2>En el ordenador, el editor</h2>
+      <p>Monta el plan en una pantalla grande y pásalo al móvil con un QR o un enlace.</p>
+      <a class="btn" href="editor/">Abrir el editor</a>
+    </section>
+  </div>
+
+  <p class="aviso">EguneFit Libre no sustituye a un profesional. Si tienes una lesión o dudas, consulta antes; entrenas bajo tu responsabilidad.</p>
+
+  <footer>
+    <span>Código abierto, licencia MIT</span>
+    <a href="https://github.com/egunefit-libre/egunefit-libre.github.io">Código en GitHub</a>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+// Plan de ejemplo para los tests: 3 días, 22 ejercicios + 3 alternativas, con acentos y emojis. Datos inventados.
+export const planEjemplo = {
+  v: 1, id: "cli0001abcde", cli: "Nerea Ejemplo", rev: 2, fecha: "2026-11-18",
+  revisar: "2026-12-16",
+  nota: "Calienta siempre 🔥. Si algo duele, para y avísame. Descansa 60-90 s entre series.",
+  pautas: [
+    { t: "Ritmo", x: "Baja en 3 segundos, sube en 1." },
+    { t: "Respiración", x: "Suelta el aire al hacer el esfuerzo." },
+    { t: "Esfuerzo", x: "Termina cada serie con 2 repeticiones «de reserva»." },
+  ],
+  fichas: {
+    m1: { n: "Rotación de tórax", reg: "srp", nota: "Mantén la pelvis quieta." },
+    m2: { n: "Gato-camello", reg: "srp" },
+    m3: { n: "Movilidad de cadera 90/90", reg: "srp", vid: "https://example.com/v/cadera" },
+    m4: { n: "Círculos de hombro", reg: "srp" },
+    m5: { n: "Puente de glúteo", reg: "srp" },
+    c1: { n: "Bici suave", reg: "t", nota: "Ritmo en el que puedas hablar." },
+    c2: { n: "Caminata inclinada", reg: "t" },
+    f1: { n: "Sentadilla goblet", reg: "srp", alt: ["a1"], vid: "https://example.com/v/sentadilla" },
+    f2: { n: "Press de pecho con mancuernas", reg: "srp", alt: ["a2"] },
+    f3: { n: "Remo con banda", reg: "srp" },
+    f4: { n: "Peso muerto rumano", reg: "srp", nota: "Espalda neutra, caderas atrás." },
+    f5: { n: "Zancada atrás", reg: "srp", alt: ["a1"] },
+    f6: { n: "Press militar sentado", reg: "srp" },
+    f7: { n: "Jalón al pecho", reg: "srp", alt: ["a3"] },
+    f8: { n: "Elevación de talones", reg: "srp" },
+    f9: { n: "Prensa de piernas", reg: "srp" },
+    f10: { n: "Remo en polea baja", reg: "srp" },
+    f11: { n: "Flexiones inclinadas", reg: "srp", alt: ["a2"] },
+    k1: { n: "Plancha frontal", reg: "t" },
+    k2: { n: "Bird-dog", reg: "srp" },
+    k3: { n: "Plancha lateral", reg: "t" },
+    k4: { n: "Dead bug", reg: "srp" },
+    a1: { n: "Sentadilla a caja", reg: "srp" },
+    a2: { n: "Press de pecho con banda", reg: "srp" },
+    a3: { n: "Remo con mancuerna", reg: "srp" },
+  },
+  pesos: { f1: { kg: 12, rev: 2 }, f5: { kg: 8, rev: 1 } },   // f1 se puso en esta revisión; f5, en la anterior
+  dias: [
+    { n: "Día A · Cuerpo completo", bloques: [
+      { n: "Movilidad", ej: [{ id: "m1", series: 2, reps: "8" }, { id: "m2", series: 2, reps: "10" }, { id: "m3", series: 2, reps: "6" }] },
+      { n: "Cardio", ej: [{ id: "c1", desc: "8 min" }] },
+      { n: "Fuerza", ej: [
+        { id: "f1", series: 3, reps: "10", esf: 7 },
+        { id: "f2", series: 3, reps: "10", esf: 7 },
+        { id: "f3", series: 3, reps: "12", esf: 6 },
+        { id: "f4", series: 3, reps: "8", esf: 7, nota: "Sube el peso solo si la técnica es limpia." },
+      ] },
+      { n: "Core", ej: [{ id: "k1", desc: "30 s", series: 3 }, { id: "k2", series: 2, reps: "8" }] },
+    ] },
+    { n: "Día B · Empuje y tirón", bloques: [
+      { n: "Movilidad", ej: [{ id: "m1", series: 2, reps: "8" }, { id: "m4", series: 2, reps: "12" }] },
+      { n: "Cardio", ej: [{ id: "c2", desc: "10 min" }] },
+      { n: "Fuerza", ej: [
+        { id: "f5", series: 3, reps: "8", esf: 7 },
+        { id: "f6", series: 3, reps: "10", esf: 7 },
+        { id: "f7", series: 3, reps: "10", esf: 7 },
+        { id: "f8", series: 3, reps: "15", esf: 6 },
+      ] },
+      { n: "Core", ej: [{ id: "k3", desc: "20 s", series: 3 }, { id: "k4", series: 3, reps: "8" }] },
+    ] },
+    { n: "Día C · Piernas", bloques: [
+      { n: "Movilidad", ej: [{ id: "m2", series: 2, reps: "10" }, { id: "m5", series: 2, reps: "12" }] },
+      { n: "Cardio", ej: [{ id: "c1", desc: "8 min" }] },
+      { n: "Fuerza", elegir: true, ej: [
+        { id: "f9", series: 4, reps: "10", esf: 7 },
+        { id: "f10", series: 3, reps: "12", esf: 6 },
+        { id: "f11", series: 3, reps: "10", esf: 7 },
+      ] },
+      { n: "Core", ej: [{ id: "k1", desc: "30 s", series: 3 }] },
+    ] },
+  ],
+};

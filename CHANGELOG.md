@@ -1,0 +1,23 @@
+# Changelog
+
+Lo que cambia para quien usa EguneFit Libre, por versión
+([Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones con [SemVer](https://semver.org/lang/es/): un
+cambio de formato que las apps anteriores no puedan abrir sube la versión mayor).
+
+## [Sin publicar]
+
+Primera versión.
+
+### Añadido
+- Editor, en el móvil o en el ordenador: un plan con días, bloques, ejercicios y pautas, y una biblioteca de ejercicios a
+  la que puedes añadir los tuyos.
+- Del ordenador, el plan pasa al móvil con un QR, un enlace o un archivo `.plan`.
+- En el móvil, «Entrenar con este plan» lo pasa a la app y «Editar mi plan» lo abre en el editor, sin enlaces de por medio.
+- «Borrar mis datos de este móvil» borra lo de la app y lo del editor.
+- Si llega una versión anterior de tu plan, u otra con la misma revisión que has cambiado en otro dispositivo, la app avisa
+  y te deja elegir viendo qué cambia.
+- En iPhone, en Safari, te enseña cómo instalarla antes de empezar un plan: la app instalada no ve lo que hagas en Safari.
+- App para el móvil: entreno del día, registro de series, pesos y notas, temporizador, descansos, historial y gráfica.
+- La app y el editor se instalan juntos, una sola vez, y funcionan sin conexión, salvo los vídeos.
+- Copias de seguridad en la app y en el editor, y tabla CSV con tus sesiones.
+- El editor abre la copia del móvil y enseña tu historial.

@@ -22,7 +22,7 @@ import { esc, html, pon } from "../comun/html.js?v=0.9.1";
 // largo de uno corto (null si no es corto); noAbre(error, otra) pinta su pantalla si el error es suyo (true) o no
 // (false); delEditor(plan) dice si lo acaba de mandar el editor de este mismo móvil, que ya lo ha confirmado;
 // versiones: true si avisa de una versión del plan igual o anterior con otro contenido, aunque llegue sola, y quita el
-// enlace de la dirección al decidir; version: la que enseña Ajustes, si la app lleva la suya (si no, VERSION). Con editor propio en el mismo móvil (ADR 0101): finPlan(plan), HTML del final de cada
+// enlace de la dirección al decidir; version: la que enseña Ajustes, si la app lleva la suya (si no, VERSION). Con editor propio en el mismo móvil (ADR 0101): cabecera(plan), HTML junto a la rueda de Ajustes en la pantalla del plan; finPlan(plan), HTML del final de cada
 // día y de Pautas, y de Ajustes; crear(), HTML de E1 sin plan, delante de llegada; otros, lo que guarda aparte de la app:
 // que(conPlan) da los textos de lo que hay y borrar() lo borra; alCambiar, frase de «Cambiar de móvil»; enSafari (ADR 0103):
 // pide() dice si, en un iPhone sin instalar y sin plan, se enseñan antes los pasos; seguir() anota «Seguir en Safari» y sigue() dice si está anotado: con o sin plan, no se repiten.
@@ -997,9 +997,12 @@ function tarjeta(e, d, j) {
 // Final de cada día, de Pautas y tarjeta de Ajustes: lo que ponga la rama para cambiar el plan. Al volver del editor o al
 // guardar él en otra ventana, puede decir otra cosa.
 const finPlan = () => { const h = vista ? "" : rama.finPlan?.(estado.plan); return h ? html`<div class="fin-plan">${h}</div>` : ""; };
+// Lo mismo, en la cabecera.
+const alEditor = () => { const h = vista ? "" : rama.cabecera?.(estado.plan); return h ? html`<div class="al-editor">${h}</div>` : ""; };
 function actualizarFin() {
-  const f = app.querySelector(".fin-plan");
+  const f = app.querySelector(".fin-plan"), c = app.querySelector(".al-editor");
   if (f && estado.plan) pon(f, rama.finPlan(estado.plan));
+  if (c && estado.plan) pon(c, rama.cabecera(estado.plan));
 }
 
 function pantallaPlan(arriba = true) {
@@ -1027,7 +1030,7 @@ function pantallaPlan(arriba = true) {
   const entrada = b => plan.dias[b.dataset.d].bloques.flatMap(x => x.ej)[b.dataset.j];
   pintar(html`<div class="ah"><h1>${esc(titulo)}</h1>
       <small>${sub ?? (navigator.onLine ? `Plan del ${fecha(plan.fecha)}` : html`<span class="off">Sin conexión · todo guardado</span>`)}</small>
-      <button class="aj" data-a="datos" aria-label="Ajustes">${RUEDA}</button></div>
+      ${alEditor()}<button class="aj" data-a="datos" aria-label="Ajustes">${RUEDA}</button></div>
     ${franjaInstalar() || franjaCopia()}
     <div class="tabs" role="tablist">${pestanas.map(([i, n]) =>
       html`<button class="tab" role="tab" id="tab-${i}" aria-controls="panel" aria-selected="${i === dia}" tabindex="${i === dia ? 0 : -1}" data-a="tab" data-i="${i}">${esc(n)}</button>`)}</div>

@@ -22,9 +22,14 @@ const EDITOR = `${CLAVES}-editor`;
 function datosEditor() {
   try { return JSON.parse(localStorage.getItem(EDITOR)) ?? {}; } catch { return {}; }
 }
+function aMedias(plan) {
+  try { return sinUsar(datosEditor(), plan); } catch { return false; }   // datos dañados: el editor dirá
+}
+const LAPIZ = html`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.500 19z"/><path d="M14.500 6l3.500 3.500"/></svg>`;
+const cabecera = plan => html`<a class="edp" href="../editor/#editar"${aMedias(plan)
+  ? html` data-medias aria-label="Editar plan. Tienes cambios sin usar"` : ""}>${LAPIZ}Editar plan</a>`;
 function finPlan(plan) {
-  let medias = false;
-  try { medias = sinUsar(datosEditor(), plan); } catch { /* datos dañados: el editor dirá */ }
+  const medias = aMedias(plan);
   return html`<a class="mbtn alt" href="../editor/#editar">${medias ? "Seguir editando mi plan" : "Editar mi plan"}</a>${medias
     ? html`<p class="note c">Tienes cambios en el editor que aún no usas.</p>` : ""}`;
 }
@@ -38,7 +43,7 @@ const otros = {
 };
 
 arrancar({ nombre: "EguneFit Libre", sw: "../sw.js", logo: LOGO, delEditor: plan => vieneDelEditor(CLAVES, plan), versiones: true,
-  finPlan, crear, otros,
+  cabecera, finPlan, crear, otros,
   enSafari: { pide: () => pideInstalar(CLAVES), seguir: () => seguirEnSafari(CLAVES), sigue: () => sigueEnSafari(CLAVES) },
   alCambiar: "Si has creado ejercicios, guarda también una copia desde el editor.",
   llegada: html`<p>Si lo hiciste en el ordenador, escanea su QR con la cámara o pega aquí el enlace.</p>`,

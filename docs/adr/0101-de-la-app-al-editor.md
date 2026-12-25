@@ -10,6 +10,8 @@ abiertas del editor se pisaban.
 ## Decisión
 - «Editar mi plan» está al final de cada día y de Pautas, y en Ajustes. Es un enlace normal, en la misma pestaña, con
   `#editar`: el editor lo lee una vez y lo quita.
+- Desde el 2026-12-25, también «Editar plan» en la cabecera, en todas las pestañas: los otros obligan a bajar hasta el final
+  o a entrar en Ajustes, y no se encontraban. Con cambios sin usar lleva un punto.
 - El editor abre el plan que tiene la app, sin que ella le mande nada. Si lo suyo ya parte de ese plan, sigue con sus
   cambios. Si se perdería otro plan, o unos cambios hechos sobre otra versión, pregunta y deja guardar antes una copia.
 - Si el editor tiene cambios de ese plan que la app no usa, el botón dice «Seguir editando mi plan» y lo explica debajo.
@@ -24,6 +26,8 @@ abiertas del editor se pisaban.
 - Al releer se pierde la pantalla en la que se estaba, no lo escrito: se guarda con cada tecla.
 
 ## Descartado
+- Una pestaña junto a los días: las pestañas cambian de vista dentro de la app, y esto sale de ella.
+- Solo el lápiz, sin texto: se confunde con el «Editar» de lo entrenado.
 - Pasar el plan en el enlace, como al revés: los dos leen el mismo almacenamiento.
 - Preguntar solo si hay cambios sin usar: otro plan ya generado se sustituiría sin decirlo.
 - Guardar los dos planes en el editor: es de un solo plan (0009).

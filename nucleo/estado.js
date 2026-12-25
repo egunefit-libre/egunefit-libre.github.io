@@ -105,9 +105,24 @@ export const cuenta = r => r.series || r.hecho || r.dolor;
 
 // Tiempo de partida de un ejercicio de tiempo, en segundos: lo menos de la pauta («8-12 min» → 480, «20-30 s» → 20,
 // «1,5 min» → 90); 0 si no lleva tiempo. Lo más lo va subiendo quien entrena (progresión).
+// Cuenta el primer tiempo que aparece, sumando las unidades que le siguen de mayor a menor («1 min 30 s» → 90).
+// RELOJ: «1:30», «1'30"» y «1:30 h», pero no un ritmo («5:30/km»). UNIDAD: no \b, «10 sólo» no son 10 s.
+const RELOJ = String.raw`(?<![\d:.,])(\d{1,3})[:'′’]([0-5]\d)(?![\d:]|\s*\/)(\s*h(?:oras?)?(?!\p{L}))?`;
+const UNIDAD = String.raw`(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|a)\s*\d+(?:[.,]\d+)?)?(?:\s*(h(?:oras?)?|min(?:utos?|s)?|s(?:eg(?:undos?|s)?)?)|(["″”]|''|′′|’’|['′’](?!['′’])))(?!\p{L})`;
+const TIEMPO = new RegExp(`${RELOJ}|${UNIDAD}`, "giu");
 export function tiempoDe(desc) {
-  const m = /(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|a)\s*\d+(?:[.,]\d+)?)?\s*(min(?:utos?)?|s(?:eg(?:undos?)?)?)(?![\p{L}\d])/iu.exec(desc ?? "");   // no \b: «10 sólo» no son 10 s
-  return m ? Math.round(Number(m[1].replace(",", ".")) * (/^min/i.test(m[2]) ? 60 : 1)) : 0;
+  const x = desc ?? "";
+  let total = 0, fin = 0, antes = Infinity;
+  for (const m of x.matchAll(TIEMPO)) {
+    const [, min, seg, horas, n, letras, comillas] = m;
+    if (min && !total) return (Number(min) * 60 + Number(seg)) * (horas ? 60 : 1);
+    const vale = min ? Infinity : /^h/i.test(letras) ? 3600 : /^min/i.test(letras) || /^['′’]$/.test(comillas) ? 60 : 1;
+    if (total && (vale >= antes || !/^\s*(?:y\s*)?$/.test(x.slice(fin, m.index)))) break;
+    total += Number(n.replace(",", ".")) * vale;
+    antes = vale;
+    fin = m.index + m[0].length;
+  }
+  return Math.round(total);
 }
 
 // Id de un ejercicio propio: el mismo nombre (sin mayúsculas ni acentos) es el mismo ejercicio y sigue su historial.

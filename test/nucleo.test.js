@@ -668,6 +668,31 @@ test("tiempoDe: minutos, segundos, rangos y decimales → segundos de partida", 
   assert.equal(tiempoDe(undefined), 0);
 });
 
+test("tiempoDe: comillas, reloj, horas y abreviaturas", () => {
+  const casos = {
+    '30"': 30, "30”": 30, "30''": 30, '20-30"': 20, "10'": 600, "10’": 600, "8-10'": 480, "1'30\"": 90, "1'30": 90,
+    "1:30": 90, "0:45": 45, "10:00": 600, "1:30 min": 90, "1:30-2:00": 90, "3 series de 1:30": 90,
+    "1 h": 3600, "1 hora": 3600, "1,5 h": 5400, "1-2 horas": 3600, "1:30 h": 5400, "30 segs": 30, "10 mins": 600,
+  };
+  for (const [desc, seg] of Object.entries(casos)) assert.equal(tiempoDe(desc), seg, JSON.stringify(desc));
+});
+
+test("tiempoDe: suma las unidades seguidas, de mayor a menor", () => {
+  const casos = {
+    "1 min 30 s": 90, "1 min y 30 s": 90, "1min30s": 90, "1 h 15 min": 4500, "1 h 10 min 5 s": 4205,
+    "30 s - 1 min": 30, "20 s 10 s": 20, "10 min, 30 s de pausa": 600,
+  };
+  for (const [desc, seg] of Object.entries(casos)) assert.equal(tiempoDe(desc), seg, JSON.stringify(desc));
+});
+
+test("tiempoDe: lo que no es una duración da 0 y no tapa a la que sí", () => {
+  const casos = {
+    "10": 0, "30-60": 0, '10 "lentas"': 0, "5:30/km": 0, "20 min a 5:30/km": 1200, "20 min a 5:30": 1200,
+    "a 5:30/km 20 min": 1200, "1:75": 0, "1:30:00": 0, "8 hombros": 0, "2 minibandas": 0,
+  };
+  for (const [desc, seg] of Object.entries(casos)) assert.equal(tiempoDe(desc), seg, JSON.stringify(desc));
+});
+
 test("urlVideo: YouTube rehecho desde su id; otro http(s) igual; lo demás → vacío", () => {
   const yt = "https://www.youtube.com/watch?v=abcDEF12345";
   for (const u of ["https://youtu.be/abcDEF12345", "https://www.youtube.com/watch?v=abcDEF12345&t=5", "https://youtube.com/shorts/abcDEF12345", "youtu.be/abcDEF12345", "www.youtube.com/watch?v=abcDEF12345"]) {

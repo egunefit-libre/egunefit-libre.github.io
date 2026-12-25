@@ -276,7 +276,7 @@ function llega(plan, aMano) {
 
 function usar(plan) {
   const primero = !estado.plan;
-  const vuelve = rama.versiones && ["igual", "anterior"].includes(comparar(estado.plan, plan));
+  const vuelve = ["igual", "anterior"].includes(comparar(estado.plan, plan));
   if (!guardar((vuelve ? volverAPlan : aplicarPlan)(estado, plan, hoy()))) return;
   dia = 0;
   pendiente = null;
@@ -512,7 +512,7 @@ function recuadro(d, peso) {
   return html`<div class="diff">${lineas.length ? lineas : html`<div>Mismos ejercicios: cambian indicaciones o pautas.</div>`}</div>`;
 }
 const pesoQueLlega = p => `${p.estrena ? "empieza en" : "pasa a"} ${kg(p.peso)}`;
-// El de una revisión igual o anterior, con rama.versiones (volverAPlan).
+// El de una revisión igual o anterior (volverAPlan).
 const recuadroVuelve = plan => html`${recuadro(diferencias(estado.plan, plan, true), pesoQueLlega)}
     <div class="presc">Si la usas, tu historial se conserva.</div>`;
 
@@ -531,7 +531,8 @@ function hojaNuevo(plan) {
 function hojaAnterior(plan) {
   abrirHoja(html`<h2 class="big">Este plan es anterior al tuyo</h2>
     <div class="note">Este enlace es la revisión ${plan.rev} (${fecha(plan.fecha)}). Tú ya tienes la revisión ${estado.plan.rev} (${fecha(estado.plan.fecha)}).</div>
-    ${rama.versiones ? recuadroVuelve(plan) : html`<div class="presc">Seguramente has abierto un mensaje viejo. Tu plan actual sigue igual.</div>`}
+    ${rama.versiones ? "" : html`<div class="presc">Seguramente has abierto un mensaje viejo. Tu plan actual sigue igual.</div>`}
+    ${recuadroVuelve(plan)}
     <button class="mbtn" data-a="no">Quedarme con el mío</button>
     <button class="mbtn alt" data-a="usar">Usar el anterior</button>`, { no: cerrarHoja, usar: () => usar(plan) });
 }

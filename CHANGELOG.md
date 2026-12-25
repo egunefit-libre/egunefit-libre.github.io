@@ -4,6 +4,12 @@ Lo que cambia para quien usa EguneFit Libre, por versión
 ([Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones con [SemVer](https://semver.org/lang/es/): un
 cambio de formato que las apps anteriores no puedan abrir sube la versión mayor).
 
+## [Sin publicar]
+
+### Corregido
+- La app entiende más formas de escribir la duración de un ejercicio: `30"`, `10'`, `1:30`, `1 h`, «segs» y «mins»; y
+  «1 min 30 s» ya no se queda en 1 min.
+
 ## [0.9.1] - 2026-12-25
 
 ### Corregido

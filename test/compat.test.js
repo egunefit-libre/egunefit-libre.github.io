@@ -5,10 +5,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
-import { validarPlan, validarEstado, migrarEstado } from "../nucleo/formato.js?v=0.9.2";
-import { deEnlace } from "../nucleo/enlace.js?v=0.9.2";
-import { leerArchivo, leerPersonal } from "../nucleo/archivo.js?v=0.9.2";
-import { aplicarPlan } from "../nucleo/estado.js?v=0.9.2";
+import { validarPlan, validarEstado, migrarEstado } from "../nucleo/formato.js?v=0.9.3";
+import { deEnlace } from "../nucleo/enlace.js?v=0.9.3";
+import { leerArchivo, leerPersonal } from "../nucleo/archivo.js?v=0.9.3";
+import { aplicarPlan } from "../nucleo/estado.js?v=0.9.3";
 
 const leer = f => readFileSync(new URL("./fixtures/v1/" + f, import.meta.url), "utf8").trim();
 const json = f => JSON.parse(leer(f));

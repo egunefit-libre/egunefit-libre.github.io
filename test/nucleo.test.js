@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ErrorPlan, validarPlan, validarEstado, TOPES, DESCANSO, completarBase, migrar, ErrorVersion, V_PLAN, migrarPlan, esObjeto } from "../nucleo/formato.js?v=0.9.2";
-import * as formato from "../nucleo/formato.js?v=0.9.2";   // por espacio de nombres, como estado
+import { ErrorPlan, validarPlan, validarEstado, TOPES, DESCANSO, completarBase, migrar, ErrorVersion, V_PLAN, migrarPlan, esObjeto } from "../nucleo/formato.js?v=0.9.3";
+import * as formato from "../nucleo/formato.js?v=0.9.3";   // por espacio de nombres, como estado
 import { aEnlace, deEnlace, planParaEnviar, aBase64url, mismoPlan } from "../nucleo/enlace.js";
 import { leerArchivo, exportarCopia, exportarPlan, APP, exportarTabla } from "../nucleo/archivo.js";
 import { estadoVacio, comparar, diferencias, aplicarPlan, volverAPlan, registrar, historialDe, tiempoDe, idPropio, textoSesion, recientes, registroDe, fichaDe, actualDe, seriesDe, conPautaActual, segDe, repsDe, rellenoDe, estaHecho, diaQueToca } from "../nucleo/estado.js";

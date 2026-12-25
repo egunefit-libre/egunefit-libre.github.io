@@ -3,10 +3,10 @@
 // fichas propias y los cambios a las de base (conBase); borrador: el plan que se edita, o null si no ha cambiado
 // desde el último generado; enviado: el último plan generado; movil: el historial importado de la app (importarMovil);
 // enApp: el último plan compartido con la app. Sin pantallas: libre.js lo monta como almacén (estado.js).
-import { conBase, ponerFicha, entradaDe, deBase } from "../nucleo/biblioteca.js?v=0.9.2";
-import { nuevoId, revisarDesde, cambiarNombre, sinFechaRara } from "../nucleo/edicion.js?v=0.9.2";
-import { idPropio, cuenta } from "../nucleo/estado.js?v=0.9.2";
-import { normal } from "../comun/texto.js?v=0.9.2";
+import { conBase, ponerFicha, entradaDe, deBase } from "../nucleo/biblioteca.js?v=0.9.3";
+import { nuevoId, revisarDesde, cambiarNombre, sinFechaRara } from "../nucleo/edicion.js?v=0.9.3";
+import { idPropio, cuenta } from "../nucleo/estado.js?v=0.9.3";
+import { normal } from "../comun/texto.js?v=0.9.3";
 
 // La ficha de la biblioteca con lo que trae la del plan que se abre. Un campo de aquí se queda si es distinto del que
 // llevaba la versión anterior del plan (antes): se ha cambiado después. Lo que el plan no trae, no se quita.

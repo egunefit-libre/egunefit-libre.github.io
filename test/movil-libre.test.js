@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { estado } from "./editor-minimo.js";
-import { datosLibre } from "../editor/almacen.js?v=0.9.2";
+import { datosLibre } from "../editor/almacen.js?v=0.9.3";
 
-const { sinPlan } = await import("../editor/movil-libre.js?v=0.9.2");
+const { sinPlan } = await import("../editor/movil-libre.js?v=0.9.3");
 
 test("sinPlan: solo sin plan generado ni borrador; la biblioteca no cuenta", () => {
   const guardado = new Map();

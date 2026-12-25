@@ -3,20 +3,20 @@
 // cabecera, hojas) y las pantallas del plan, del enlace y de la biblioteca. Quien monta el editor añade las suyas a
 // m, PANT, PADRE, SECCIONES, acc, cam y extra antes de iniciarMovil, que pasa acc y cam a los A y C del armazón
 // (botones data-a="m…" y campos data-c="m…").
-import { TOPES, DESCANSO } from "../nucleo/formato.js?v=0.9.2";
-import { ZONAS, REG_DE_ZONA, zonaDe, deBase, porSinonimo } from "../nucleo/biblioteca.js?v=0.9.2";
-import { fijarPeso, moverEjercicio, pasoEjercicio, alternativas, urlVideo, conTexto } from "../nucleo/edicion.js?v=0.9.2";
-import { normal, largo, coma } from "../comun/texto.js?v=0.9.2";
-import { html, pon } from "../comun/html.js?v=0.9.2";
-import { minSeg } from "../comun/fechas.js?v=0.9.2";
-import { REG_HOJA, MAX_REPS, MAX_VIDEO, segundosDe } from "../nucleo/biblioteca.js?v=0.9.2";
+import { TOPES, DESCANSO } from "../nucleo/formato.js?v=0.9.3";
+import { ZONAS, REG_DE_ZONA, zonaDe, deBase, porSinonimo } from "../nucleo/biblioteca.js?v=0.9.3";
+import { fijarPeso, moverEjercicio, pasoEjercicio, alternativas, urlVideo, conTexto } from "../nucleo/edicion.js?v=0.9.3";
+import { normal, largo, coma } from "../comun/texto.js?v=0.9.3";
+import { html, pon } from "../comun/html.js?v=0.9.3";
+import { minSeg } from "../comun/fechas.js?v=0.9.3";
+import { REG_HOJA, MAX_REPS, MAX_VIDEO, segundosDe } from "../nucleo/biblioteca.js?v=0.9.3";
 import { $, MOVIL, nombreFicha as nombreEj, pintar, aviso, abrirDialogo, cerrarDialogo, A, C, ponerAlVolver,
-  apilar, desapilar } from "./armazon.js?v=0.9.2";
-import { v, almacen, bib, borrador as borr, pautasGuardadas, textos } from "./estado.js?v=0.9.2";
+  apilar, desapilar } from "./armazon.js?v=0.9.3";
+import { v, almacen, bib, borrador as borr, pautasGuardadas, textos } from "./estado.js?v=0.9.3";
 import { seVe, fichasOcultas, ocultar, notaBase, notaVideo, cambiarFicha, claveZona, nombreZona,
-  opcionesZona, miniatura, cajaDuracion, avisarDuracion } from "./biblioteca.js?v=0.9.2";
-import { quitadosDelEnviado, marcaCambio, diaNuevo, editar, hayIgual, entradaDe, pautasLlenas } from "./plan.js?v=0.9.2";
-import { urlDe, MAX_ENLACE, planParaGenerar } from "./generar.js?v=0.9.2";
+  opcionesZona, miniatura, cajaDuracion, avisarDuracion } from "./biblioteca.js?v=0.9.3";
+import { quitadosDelEnviado, marcaCambio, diaNuevo, editar, hayIgual, entradaDe, pautasLlenas } from "./plan.js?v=0.9.3";
+import { urlDe, MAX_ENLACE, planParaGenerar } from "./generar.js?v=0.9.3";
 
 // p, la pantalla: dia (la inicial) · ordenar · anadir · bib · ficha. En el día (plan y día: v.cli y v.dia del
 // editor): pautas, la pestaña «Pautas» elegida; ej: el ejercicio abierto (su id: no se repite en un día); especifica:

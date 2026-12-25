@@ -1,10 +1,10 @@
 // Entre el editor y la app, en el mismo móvil: qué plan tiene la app y qué se le manda (ADR 0098). Sin pantallas; las de
 // Libre están en movil-libre.js y en app/libre.js. plan: lo que se generaría ahora; enviado: el último generado, o null; app: el plan con
 // el que se entrena, o null.
-import { migrarEstado, validarEstado, ErrorPlan } from "../nucleo/formato.js?v=0.9.2";
-import { conBase } from "../nucleo/biblioteca.js?v=0.9.2";
-import { generarPlan, revisarDesde, sinFechaRara } from "../nucleo/edicion.js?v=0.9.2";
-import { mismoPlan } from "../nucleo/enlace.js?v=0.9.2";
+import { migrarEstado, validarEstado, ErrorPlan } from "../nucleo/formato.js?v=0.9.3";
+import { conBase } from "../nucleo/biblioteca.js?v=0.9.3";
+import { generarPlan, revisarDesde, sinFechaRara } from "../nucleo/edicion.js?v=0.9.3";
+import { mismoPlan } from "../nucleo/enlace.js?v=0.9.3";
 
 // El plan de los datos guardados de la app (texto). Ilegibles o de una versión más nueva: como si no tuviera plan.
 export function planDeLaApp(texto) {

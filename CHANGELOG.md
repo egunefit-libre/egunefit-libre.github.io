@@ -6,6 +6,8 @@ cambio de formato que las apps anteriores no puedan abrir sube la versión mayor
 
 ## [Sin publicar]
 
+## [0.9.3] - 2026-12-25
+
 ### Añadido
 - El editor avisa si en la duración de un ejercicio falta el tiempo (`10`, `30-60`), porque la app no pondría temporizador, y
   lo completa con un toque: «10 min» o «10 s». El plan se puede generar igual.

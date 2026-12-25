@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { estado, montar } from "./editor-minimo.js";
 import { planEjemplo } from "./plan-ejemplo.js";
 
-const { pantGenerar, MAX_ENLACE } = await import("../editor/generar.js?v=0.9.2");
+const { pantGenerar, MAX_ENLACE } = await import("../editor/generar.js?v=0.9.3");
 // El SVG va marcado, como el de qr.js: un texto saldría escapado.
-const { html: marcado } = await import("../comun/html.js?v=0.9.2");
+const { html: marcado } = await import("../comun/html.js?v=0.9.3");
 
 const CORTO = "https://egunefit.example/c/abc123";
 const mostrar = (a, { url = "http://localhost/app/#x", corto = CORTO } = {}) => {

@@ -1,14 +1,14 @@
 // Biblioteca del editor en el PC: lista, filtros por zona y ficha de cada ejercicio. Lee y guarda por el almacén
 // (estado.js).
-import { TOPES, DESCANSO } from "../nucleo/formato.js?v=0.9.2";
-import { ZONAS, SIN_ZONA, REG_DE_ZONA, deBase, REG_HOJA, MAX_REPS, MAX_VIDEO } from "../nucleo/biblioteca.js?v=0.9.2";
-import { idYouTube } from "../nucleo/edicion.js?v=0.9.2";
-import { tiempoDe } from "../nucleo/estado.js?v=0.9.2";
-import { normal, plural } from "../comun/texto.js?v=0.9.2";
-import { html, pon } from "../comun/html.js?v=0.9.2";
+import { TOPES, DESCANSO } from "../nucleo/formato.js?v=0.9.3";
+import { ZONAS, SIN_ZONA, REG_DE_ZONA, deBase, REG_HOJA, MAX_REPS, MAX_VIDEO } from "../nucleo/biblioteca.js?v=0.9.3";
+import { idYouTube } from "../nucleo/edicion.js?v=0.9.3";
+import { tiempoDe } from "../nucleo/estado.js?v=0.9.3";
+import { normal, plural } from "../comun/texto.js?v=0.9.3";
+import { html, pon } from "../comun/html.js?v=0.9.3";
 import { $, entero, porNombre, nombreFicha, pintar, aviso, abrirDialogo, cerrarDialogo, contador, actualizarContador, A,
-  C } from "./armazon.js?v=0.9.2";
-import { v, almacen, bib, textos } from "./estado.js?v=0.9.2";
+  C } from "./armazon.js?v=0.9.3";
+import { v, almacen, bib, textos } from "./estado.js?v=0.9.3";
 
 // ---------- Biblioteca ----------
 

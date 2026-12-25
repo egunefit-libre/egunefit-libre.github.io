@@ -1,8 +1,8 @@
 // App de Libre: sin enlace corto (todo va en el enlace largo o en el .plan); su nombre, logo, contacto y texto de
 // privacidad (ADR 0074). El prefijo de las claves lo pone index.html.
-import { arrancar } from "./app.js?v=0.9.1";
-import { sinUsar, vieneDelEditor, pideInstalar, seguirEnSafari, sigueEnSafari } from "../editor/entrenar.js?v=0.9.1";
-import { html } from "../comun/html.js?v=0.9.1";
+import { arrancar } from "./app.js?v=0.9.2";
+import { sinUsar, vieneDelEditor, pideInstalar, seguirEnSafari, sigueEnSafari } from "../editor/entrenar.js?v=0.9.2";
+import { html } from "../comun/html.js?v=0.9.2";
 
 // Logo de las pantallas de llegada: el símbolo de Libre con su propio fondo, que no cambia con el tema
 // (el --accent de .logo, sí).

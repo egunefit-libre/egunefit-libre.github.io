@@ -1,6 +1,6 @@
 // Estado de la app de entrenar: llegada de un plan, registros e historial. Sin pantallas.
-import { slug, coma } from "../comun/texto.js?v=0.9.1";
-import { duracion } from "../comun/fechas.js?v=0.9.1";
+import { slug, coma } from "../comun/texto.js?v=0.9.2";
+import { duracion } from "../comun/fechas.js?v=0.9.2";
 
 /* { v: 1, plan, pesos: { [id]: kg }, cambios: { [id]: idAlternativa (fijo) },
      registros: [{ fecha, rev, id, dia?, por?, hecho?, peso?, reps?, series?, tot?, ps?, esf?, seg?, nota?, dolor? }], ultimaCopia?,
@@ -106,16 +106,19 @@ export const cuenta = r => r.series || r.hecho || r.dolor;
 // Tiempo de partida de un ejercicio de tiempo, en segundos: lo menos de la pauta («8-12 min» → 480, «20-30 s» → 20,
 // «1,5 min» → 90); 0 si no lleva tiempo. Lo más lo va subiendo quien entrena (progresión).
 // Cuenta el primer tiempo que aparece, sumando las unidades que le siguen de mayor a menor («1 min 30 s» → 90).
-// RELOJ: «1:30», «1'30"» y «1:30 h», pero no un ritmo («5:30/km»). UNIDAD: no \b, «10 sólo» no son 10 s.
-const RELOJ = String.raw`(?<![\d:.,])(\d{1,3})[:'′’]([0-5]\d)(?![\d:]|\s*\/)(\s*h(?:oras?)?(?!\p{L}))?`;
-const UNIDAD = String.raw`(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|a)\s*\d+(?:[.,]\d+)?)?(?:\s*(h(?:oras?)?|min(?:utos?|s)?|s(?:eg(?:undos?|s)?)?)|(["″”]|''|′′|’’|['′’](?!['′’])))(?!\p{L})`;
+// RELOJ: «1:30», «1'30"» y «1:30 h»; no un intervalo («40:20», trabajo y descanso): desde 20, solo en punto («20:00»).
+// UNIDAD: no \b, «10 sólo» no son 10 s. RITMO: ni uno ni otra, si es «5:30/km» o «5 min/km».
+const RITMO = String.raw`(?!["″”]?\s*(?:min\s*)?\/\s*(?:km|mi|\d))`;
+const RELOJ = String.raw`(?<![\d:.,])([01]?\d(?=.[0-5]\d)|\d{1,3}(?=.00))[:'′’]([0-5]\d)(?![\d:])${RITMO}(\s*h(?:oras?)?(?!\p{L}))?`;
+const UNIDAD = String.raw`(?<!\d)(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|a)\s*\d+(?:[.,]\d+)?)?(?:\s*(h(?:oras?)?|min(?:utos?|s)?|s(?:eg(?:undos?|s)?)?)|(["″”]|''|′′|’’|['′’](?!['′’]|\d\d)))(?!\p{L})${RITMO}`;
 const TIEMPO = new RegExp(`${RELOJ}|${UNIDAD}`, "giu");
 export function tiempoDe(desc) {
-  const x = desc ?? "";
+  const x = (desc ?? "").replace(/(\d)\s*h\s*([0-5]\d)(?!\s*[\p{L}\d:'′’"″”-])/giu, "$1 h $2 min");   // «1h30»
   let total = 0, fin = 0, antes = Infinity;
   for (const m of x.matchAll(TIEMPO)) {
     const [, min, seg, horas, n, letras, comillas] = m;
     if (min && !total) return (Number(min) * 60 + Number(seg)) * (horas ? 60 : 1);
+    if (comillas && /["“‘]$|(?:^|\D)'$/.test(x.slice(Math.max(0, m.index - 2), m.index))) continue;   // entre comillas: nivel "3"
     const vale = min ? Infinity : /^h/i.test(letras) ? 3600 : /^min/i.test(letras) || /^['′’]$/.test(comillas) ? 60 : 1;
     if (total && (vale >= antes || !/^\s*(?:y\s*)?$/.test(x.slice(fin, m.index)))) break;
     total += Number(n.replace(",", ".")) * vale;

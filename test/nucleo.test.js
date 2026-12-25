@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ErrorPlan, validarPlan, validarEstado, TOPES, DESCANSO, completarBase, migrar, ErrorVersion, V_PLAN, migrarPlan, esObjeto } from "../nucleo/formato.js?v=0.9.1";
-import * as formato from "../nucleo/formato.js?v=0.9.1";   // por espacio de nombres, como estado
+import { ErrorPlan, validarPlan, validarEstado, TOPES, DESCANSO, completarBase, migrar, ErrorVersion, V_PLAN, migrarPlan, esObjeto } from "../nucleo/formato.js?v=0.9.2";
+import * as formato from "../nucleo/formato.js?v=0.9.2";   // por espacio de nombres, como estado
 import { aEnlace, deEnlace, planParaEnviar, aBase64url, mismoPlan } from "../nucleo/enlace.js";
 import { leerArchivo, exportarCopia, exportarPlan, APP, exportarTabla } from "../nucleo/archivo.js";
 import { estadoVacio, comparar, diferencias, aplicarPlan, volverAPlan, registrar, historialDe, tiempoDe, idPropio, textoSesion, recientes, registroDe, fichaDe, actualDe, seriesDe, conPautaActual, segDe, repsDe, rellenoDe, estaHecho, diaQueToca } from "../nucleo/estado.js";
@@ -689,6 +689,16 @@ test("tiempoDe: lo que no es una duración da 0 y no tapa a la que sí", () => {
   const casos = {
     "10": 0, "30-60": 0, '10 "lentas"': 0, "5:30/km": 0, "20 min a 5:30/km": 1200, "20 min a 5:30": 1200,
     "a 5:30/km 20 min": 1200, "1:75": 0, "1:30:00": 0, "8 hombros": 0, "2 minibandas": 0,
+  };
+  for (const [desc, seg] of Object.entries(casos)) assert.equal(tiempoDe(desc), seg, JSON.stringify(desc));
+});
+
+test("tiempoDe: ni intervalos, ni ritmos, ni números entre comillas; «1h30» son 90 min", () => {
+  const casos = {
+    "30:30": 0, "8 x 40:20": 0, "20:10": 0, "20:00": 1200, "19:30": 1170, "30:30 s": 30,
+    "5'30\"/km": 0, "5'30/km": 0, "5:30 min/km": 0, "ritmo 5:30 min/km, 20 min": 1200, "20 min a 5 min/km": 1200, "1:30/lado": 90, "2 min/lado": 120,
+    "Nivel \"3\", 40 s": 40, "fase '2' 30 s": 30, "nivel '25' 30 s": 30, "\"3 min\"": 180,
+    "1 h 30": 5400, "1h30": 5400, "1h30min": 5400, "2x1'30\"": 90,
   };
   for (const [desc, seg] of Object.entries(casos)) assert.equal(tiempoDe(desc), seg, JSON.stringify(desc));
 });

@@ -11,6 +11,7 @@ const R = "../";
 export const estado = await import(R + "editor/estado.js?v=0.9.2");
 export const plan = await import(R + "editor/plan.js?v=0.9.2");
 export const movil = await import(R + "editor/movil.js?v=0.9.2");
+export const biblioteca = await import(R + "editor/biblioteca.js?v=0.9.2");
 export const { DESCANSO } = await import(R + "nucleo/formato.js?v=0.9.2");
 
 // Crea o reinicia el almacén en memoria. enviados: { idPlan: planEnviado }.

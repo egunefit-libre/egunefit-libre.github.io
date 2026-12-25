@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { plan, movil, montar, DESCANSO } from "./editor-minimo.js";
+import { estado, plan, movil, biblioteca, montar, DESCANSO } from "./editor-minimo.js";
 
 const { marcaCambio, quitadosDelEnviado, diaNuevo, columnasDe, entradaDe } = plan;
 const { resumen, descanso } = movil;
@@ -267,4 +267,42 @@ test("almacén de Libre: el que monta libre.js trae todo lo que usa movil-libre.
   const montado = /ponerAlmacen\(\{([\s\S]*?)\n\}\);/.exec(fuente("libre.js"))[1];
   const usa = new Set([...fuente("movil-libre.js").matchAll(/\balmacen\.(\w+)/g)].map(m => m[1]));
   assert.deepEqual([...usa].filter(k => !new RegExp(`^\\s*${k}\\b`, "m").test(montado)), []);
+});
+
+const aviso = d => String(biblioteca.avisoDuracion(d));
+
+test("avisoDuracion: vacío o con tiempo reconocible → nada", () => {
+  for (const d of [undefined, "", "   ", "10 min", "30 s", "1:30", "10'", "8-12 min", "10 min suave"]) assert.equal(aviso(d), "", String(d));
+});
+
+test("avisoDuracion: número o rango sin unidad → pregunta, con botones de min y s que ya valen", () => {
+  for (const d of ["10", "30-60", "10 a 20", "1,5", " 10 "]) {
+    const h = aviso(d), x = d.trim();
+    assert.match(h, /¿Minutos o segundos\?/, d);
+    const botones = [...h.matchAll(/data-a="conUnidad" data-v="([^"]*)"/g)].map(b => b[1]);
+    assert.deepEqual(botones, [`${x} min`, `${x} s`], d);
+    for (const b of botones) assert.equal(aviso(b), "", b);
+  }
+});
+
+test("avisoDuracion: otro texto sin tiempo → no lo encuentra, sin botones", () => {
+  for (const d of ["suave", "5 min/km"]) {
+    const h = aviso(d);
+    assert.match(h, /no encuentra el tiempo/, d);
+    assert.doesNotMatch(h, /<button/, d);
+  }
+});
+
+test("avisoDuracion: el HTML del texto no sale sin escapar", () => {
+  assert.doesNotMatch(aviso("<b>x"), /<b>/);
+});
+
+test("avisoDuracion: el plan y el móvil lo pintan bajo la duración", () => {
+  const b = plano(dias([{ id: "t", desc: "10" }]), { cli: "c1", notas: {}, pautas: [] });
+  montar({ fichas: fichas(), borrador: b });
+  Object.assign(estado.v, { cli: "c1", dia: 0 });
+  movil.m.ej = "t";
+  for (const [h, id] of [[String(plan.pantPlan()), "d-0-0-avisa"], [String(movil.PANT.dia()), "m-c-desc-avisa"]])
+    assert.match(h, new RegExp(`id="${id}"[^>]*>\\s*<p>¿Minutos o segundos\\?`), id);
+  movil.m.ej = null;
 });

@@ -6,6 +6,10 @@ cambio de formato que las apps anteriores no puedan abrir sube la versión mayor
 
 ## [Sin publicar]
 
+### Añadido
+- El editor avisa si en la duración de un ejercicio falta el tiempo (`10`, `30-60`), porque la app no pondría temporizador, y
+  lo completa con un toque: «10 min» o «10 s». El plan se puede generar igual.
+
 ### Cambiado
 - En iPhone, los pasos para instalar la app llevan dibujos y siguen el Safari de iOS 27: dónde está «Compartir» y que hay
   que dejar activado «Abrir como app web».

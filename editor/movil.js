@@ -14,7 +14,7 @@ import { $, MOVIL, nombreFicha as nombreEj, pintar, aviso, abrirDialogo, cerrarD
   apilar, desapilar } from "./armazon.js?v=0.9.2";
 import { v, almacen, bib, borrador as borr, pautasGuardadas, textos } from "./estado.js?v=0.9.2";
 import { seVe, fichasOcultas, ocultar, notaBase, notaVideo, cambiarFicha, claveZona, nombreZona,
-  opcionesZona, miniatura } from "./biblioteca.js?v=0.9.2";
+  opcionesZona, miniatura, cajaDuracion, avisarDuracion } from "./biblioteca.js?v=0.9.2";
 import { quitadosDelEnviado, marcaCambio, diaNuevo, editar, hayIgual, entradaDe, pautasLlenas } from "./plan.js?v=0.9.2";
 import { urlDe, MAX_ENLACE, planParaGenerar } from "./generar.js?v=0.9.2";
 
@@ -218,7 +218,7 @@ export function resumen(e, f, kg) {
 // Campos del ejercicio abierto. Ids fijos (solo hay uno abierto): al repintar por un cambio de otro dispositivo, el
 // editor devuelve el foco al mismo campo.
 const campo = (k, t, valor, extra = "", placeholder = "—") => html`<div class="m-f"><label class="lbl" for="m-c-${k}">${t}</label>
-  <input class="inp${k === "kg" ? " kg" : ""}" id="m-c-${k}" data-c="mEj" data-k="${k}" value="${valor ?? ""}" placeholder="${placeholder}" autocomplete="off" aria-describedby="m-c-err" ${extra}></div>`;
+  <input class="inp${k === "kg" ? " kg" : ""}" id="m-c-${k}" data-c="mEj" data-k="${k}" value="${valor ?? ""}" placeholder="${placeholder}" autocomplete="off" aria-describedby="m-c-err${k === "desc" ? " m-c-desc-avisa" : ""}" ${extra}></div>`;
 export function descanso(e) {
   const s = e.des;
   return html`<div class="m-f" role="group" aria-labelledby="m-l-des"><span class="lbl" id="m-l-des">Descanso</span>
@@ -244,6 +244,7 @@ function tarjetaEj(b, e, bi, j) {
        <div class="m-campos d2">${descanso(e)}${esf}</div>`
     : f.reg === "t"
     ? html`<div class="m-campos">${series}${campo("desc", "Duración", e.desc, html`maxlength="12"`, "30 s")}<span></span></div>
+       ${cajaDuracion("m-c-desc", e.desc)}
        <div class="m-campos d2">${descanso(e)}${esf}</div>`
     : html`<div class="m-campos">${series}${campo("reps", "Reps", e.reps, html`maxlength="12"`)}${campo("kg", "Peso kg", kg === undefined ? "" : coma(kg), html`inputmode="decimal" maxlength="6"`)}</div>`;
   // Nota del ejercicio en este plan (todos los días) + nota solo de este día, que casi no se usará: quien entrena
@@ -303,6 +304,7 @@ cam.mEj = c => {
   if (error) errores[k] = error; else delete errores[k];
   for (const i of k === "des" ? ["m-c-desm", "m-c-dess"] : [c.id]) $(i).setAttribute("aria-invalid", !!error);
   $("m-c-err").textContent = Object.values(errores).join(" ");
+  if (k === "desc") avisarDuracion(c);
   if (error) return;
   if (k === "kg") return almacen.guardarBorrador(fijarPeso(borr(), id, valor));
   editar(b => { const e = ejDelDia(b, id); if (valor === undefined) delete e[k]; else e[k] = valor; });
@@ -838,10 +840,10 @@ function pantFicha() {
       <div class="m-f"><span class="lbl">Por defecto al añadirlo a un plan</span><div class="m-campos">
         <div class="m-f"><label class="lbl" for="f-ds">Series</label><input class="inp" id="f-ds" type="number" inputmode="numeric" min="1" max="${TOPES.series}" data-c="fdef" data-k="series" value="${def.series ?? ""}" placeholder="${f.reg === "srp" ? 3 : ""}"></div>
         ${f.reg === "t"
-          ? html`<div class="m-f"><label class="lbl" for="f-dd">Duración</label><input class="inp" id="f-dd" data-c="fdef" data-k="desc" maxlength="${MAX_REPS}" value="${def.desc}" placeholder="8 min"></div>`
+          ? html`<div class="m-f"><label class="lbl" for="f-dd">Duración</label><input class="inp" id="f-dd" data-c="fdef" data-k="desc" maxlength="${MAX_REPS}" value="${def.desc}" placeholder="8 min" aria-describedby="f-dd-avisa"></div>`
           : html`<div class="m-f"><label class="lbl" for="f-dr">Reps</label><input class="inp" id="f-dr" data-c="fdef" data-k="reps" maxlength="${MAX_REPS}" value="${def.reps}" placeholder="${f.reg === "srp" ? 10 : ""}"></div>`}
         <div class="m-f"><label class="lbl" for="f-des">Descanso</label><input class="inp" id="f-des" data-c="mDes" value="${def.des != null ? minSeg(def.des) : ""}" placeholder="${minSeg(DESCANSO)}" aria-describedby="f-des-mal"></div>
-      </div><p class="m-error" id="f-des-mal" hidden>Descanso en minutos y segundos (1:30) o en segundos (90).</p></div>
+      </div>${f.reg === "t" ? cajaDuracion("f-dd", def.desc) : ""}<p class="m-error" id="f-des-mal" hidden>Descanso en minutos y segundos (1:30) o en segundos (90).</p></div>
       ${b ? html`<p class="note">Ejercicio de base. Se guarda solo; lo que dejes vacío sigue como en la base. Los cambios ${textos.cambiosFicha}.</p>
       ${f.oculta ? html`<button class="btn" data-a="fichaMostrar" data-id="${v.sel}">Volver a mostrar</button>` : html`<button class="btn alt" data-a="mOcultar">Ocultar de la biblioteca</button>`}`
       : html`<p class="note">Se guarda sola. Los cambios ${textos.cambiosFicha}.</p>

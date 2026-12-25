@@ -80,19 +80,13 @@ a.mbtn{text-decoration:none}
 .steps div{display:flex;gap:10px;align-items:flex-start;font-size:15px}
 .steps div::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 16px var(--head)}
 /* Pasos de instalar en iPhone (C2), con dibujos de Safari */
-.steps.ios{gap:14px;grid-template-columns:minmax(0,1fr)}   /* sin el 0, la dirección del dibujo ensancha la página */
+.steps.ios{gap:14px}
 .steps.ios div>span{flex:1;min-width:0;padding-top:2px}
 .steps.ios svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .steps.ios .en{width:19px;height:19px;vertical-align:-4px}
-.steps.ios small{display:block;font-size:14px;color:var(--mute);margin-top:4px}
-.dib{display:flex;align-items:center;gap:8px;margin-top:8px;height:44px;font:400 14px system-ui,sans-serif;color:var(--mute);pointer-events:none;user-select:none;-webkit-user-select:none}
+.dib{display:flex;align-items:center;margin-top:8px;height:44px;font:400 14px system-ui,sans-serif;pointer-events:none;user-select:none;-webkit-user-select:none}
 .dib i{font-style:normal}
-.dib .bola,.dib .barra,.dib .fila{background:var(--card);border:1px solid var(--line);height:40px;border-radius:20px;display:flex;align-items:center}
-.dib .bola{width:40px;justify-content:center;flex:none}
-.dib .barra{flex:1;min-width:0;padding:0 12px 0 4px;gap:6px}
-.dib .barra span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
-.dib .aqui{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
-.dib .fila{flex:1;border-radius:10px;padding:0 12px;gap:10px;color:var(--ink);justify-content:space-between}
+.dib .fila{flex:1;background:var(--card);border:1px solid var(--line);height:40px;border-radius:10px;display:flex;align-items:center;padding:0 12px;gap:10px;color:var(--ink);justify-content:space-between}
 .dib .int{width:44px;height:26px;border-radius:13px;background:var(--ok);padding:2px;flex:none}
 .dib .int::after{content:"";display:block;width:22px;height:22px;border-radius:50%;background:#fff;margin-left:18px}
 .note.ya{display:grid;justify-items:center;text-align:center}

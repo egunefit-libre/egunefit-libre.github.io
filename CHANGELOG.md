@@ -11,8 +11,8 @@ cambio de formato que las apps anteriores no puedan abrir sube la versión mayor
   lo completa con un toque: «10 min» o «10 s». El plan se puede generar igual.
 
 ### Cambiado
-- En iPhone, los pasos para instalar la app llevan dibujos y siguen el Safari de iOS 27: dónde está «Compartir» y que hay
-  que dejar activado «Abrir como app web».
+- En iPhone, los pasos para instalar la app llevan dibujos, dicen dónde puede estar «Compartir» según el Safari de cada uno
+  y que hay que dejar activado «Abrir como app web».
 
 ## [0.9.2] - 2026-12-25
 

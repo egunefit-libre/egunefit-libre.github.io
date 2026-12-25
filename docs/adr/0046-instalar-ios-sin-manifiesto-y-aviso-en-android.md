@@ -15,6 +15,8 @@ En iPhone el icono abre la dirección con la que se instaló; en Android, Chrome
 - Ya instalada: `<data-claves>-instalar` = `{ instalada: true }`, clave aparte del estado (no viaja en la copia).
 
 ## Consecuencias
-- Los pasos de C2 siguen el Safari de iOS 27: Compartir, en el menú a la izquierda de la dirección (guía de Apple), y
-  «Abrir como app web» activado (si no, el icono solo abre Safari). En iOS 26, ⋯ > Compartir: lo dice la línea de ayuda.
-- Sin comprobar en un iPhone de verdad: el dibujo del menú y el orden de la barra en iOS 27.
+- El sitio de Compartir en Safari cambia con la versión y con los ajustes: en ⋯ (iOS 26), en el menú a la izquierda de la
+  dirección (iOS 27, guía de Apple) o a la vista. El paso 1 de C2 nombra los tres, sin dibujar la barra. Descartado
+  detectar la versión: no dice qué barra ha elegido cada uno y habría que rehacerlo con cada iOS.
+- «Abrir como app web» tiene que quedar activado: si no, el icono solo abre Safari.
+- Visto en un iPhone con la barra de iOS 26 (2026-12-25): ⋯, «Ver más» y «Abrir como app web», ya activado. En iOS 27, sin ver.

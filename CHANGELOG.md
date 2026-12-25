@@ -4,7 +4,7 @@ Lo que cambia para quien usa EguneFit Libre, por versión
 ([Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones con [SemVer](https://semver.org/lang/es/): un
 cambio de formato que las apps anteriores no puedan abrir sube la versión mayor).
 
-## [Sin publicar]
+## [0.9.1] - 2026-12-25
 
 ### Corregido
 - El editor usa el tema claro u oscuro que eliges en los Ajustes de la app; antes seguía siempre al del sistema.

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ErrorPlan, validarPlan, TOPES } from "../nucleo/formato.js?v=0.9.0";
+import { ErrorPlan, validarPlan, TOPES } from "../nucleo/formato.js?v=0.9.1";
 import { deEnlace, aEnlace, planParaEnviar } from "../nucleo/enlace.js";
 import { generarPlan } from "../nucleo/edicion.js";
 import { BIBLIOTECA, conBase } from "../nucleo/biblioteca.js";

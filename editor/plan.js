@@ -1,17 +1,17 @@
 // El plan en el PC: días, bloques, ejercicios, panel de añadir y pautas del plan. Lee y guarda el
 // borrador por el almacén (estado.js). «Descartar los cambios» (data-a="descartar") lo define quien monta el editor.
-import { TOPES, DESCANSO } from "../nucleo/formato.js?v=0.9.0";
-import { REG_DE_ZONA, zonaDe, porSinonimo, entradaDe as entradaBase } from "../nucleo/biblioteca.js?v=0.9.0";
+import { TOPES, DESCANSO } from "../nucleo/formato.js?v=0.9.1";
+import { REG_DE_ZONA, zonaDe, porSinonimo, entradaDe as entradaBase } from "../nucleo/biblioteca.js?v=0.9.1";
 import { nuevoId, fijarPeso, moverEjercicio, pasoEjercicio, alternativas, urlVideo, conTexto,
-  cambiarNombre } from "../nucleo/edicion.js?v=0.9.0";
-import { normal } from "../comun/texto.js?v=0.9.0";
-import { html, pon } from "../comun/html.js?v=0.9.0";
-import { enSemanas } from "../comun/fechas.js?v=0.9.0";
+  cambiarNombre } from "../nucleo/edicion.js?v=0.9.1";
+import { normal } from "../comun/texto.js?v=0.9.1";
+import { html, pon } from "../comun/html.js?v=0.9.1";
+import { enSemanas } from "../comun/fechas.js?v=0.9.1";
 import { $, tactil, hoy, fecha, entero, nombreFicha, pintar, aviso, abrirDialogo, cerrarDialogo, contador,
-  actualizarContador, A, C, capa, dlg } from "./armazon.js?v=0.9.0";
-import { v, almacen, bib, borrador, pautasGuardadas, textos } from "./estado.js?v=0.9.0";
+  actualizarContador, A, C, capa, dlg } from "./armazon.js?v=0.9.1";
+import { v, almacen, bib, borrador, pautasGuardadas, textos } from "./estado.js?v=0.9.1";
 import { seVe, formFicha, coincide, nombreZona, claveZona, ocultar, fichasVivas, fichasOcultas, miniatura,
-  chipsZona } from "./biblioteca.js?v=0.9.0";
+  chipsZona } from "./biblioteca.js?v=0.9.1";
 
 // Bloques con los que empieza un día nuevo.
 const BLOQUES = [{ n: "Movilidad" }, { n: "Cardio", elegir: true }, { n: "Fuerza" }, { n: "Core" }];

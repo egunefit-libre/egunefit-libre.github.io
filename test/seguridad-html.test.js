@@ -44,15 +44,15 @@ test("detector: escrituras de HTML", () => {
 
 test("detector: confiar", () => {
   for (const malo of [
-    'import { confiar } from "../comun/html.js?v=0.9.0";', 'import {\n  html,\n  confiar as c,\n} from "./html.js";',
+    'import { confiar } from "../comun/html.js?v=0.9.1";', 'import {\n  html,\n  confiar as c,\n} from "./html.js";',
     'import * as h from "../libre/comun/html.js";', 'const h = await import("./html.js");',
     'export { confiar } from "./html.js";', 'export * from "./html.js";', 'export * as h from "./html.js";',
   ]) assert.equal(usosDeConfiar(malo).length, 1, malo);
   assert.equal(usosDeConfiar('export { confiar as c } from "./html.js";', true).length, 1);
   assert.equal(usosDeConfiar("export { confiar };", true).length, 1);
-  assert.deepEqual(usosDeConfiar('import { confiar } from "../comun/html.js?v=0.9.0";', true), []);
+  assert.deepEqual(usosDeConfiar('import { confiar } from "../comun/html.js?v=0.9.1";', true), []);
   for (const bueno of [
-    'import { html, pon } from "../comun/html.js?v=0.9.0";', 'export { html } from "./html.js";',
+    'import { html, pon } from "../comun/html.js?v=0.9.1";', 'export { html } from "./html.js";',
     'import * as t from "./texto.js";', '// import { confiar } from "./html.js";',
   ]) assert.deepEqual(usosDeConfiar(bueno), [], bueno);
 });

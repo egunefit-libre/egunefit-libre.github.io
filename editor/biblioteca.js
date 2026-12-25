@@ -1,13 +1,13 @@
 // Biblioteca del editor en el PC: lista, filtros por zona y ficha de cada ejercicio. Lee y guarda por el almacén
 // (estado.js).
-import { TOPES, DESCANSO } from "../nucleo/formato.js?v=0.9.0";
-import { ZONAS, SIN_ZONA, REG_DE_ZONA, deBase, REG_HOJA, MAX_REPS, MAX_VIDEO } from "../nucleo/biblioteca.js?v=0.9.0";
-import { idYouTube } from "../nucleo/edicion.js?v=0.9.0";
-import { normal, plural } from "../comun/texto.js?v=0.9.0";
-import { html, pon } from "../comun/html.js?v=0.9.0";
+import { TOPES, DESCANSO } from "../nucleo/formato.js?v=0.9.1";
+import { ZONAS, SIN_ZONA, REG_DE_ZONA, deBase, REG_HOJA, MAX_REPS, MAX_VIDEO } from "../nucleo/biblioteca.js?v=0.9.1";
+import { idYouTube } from "../nucleo/edicion.js?v=0.9.1";
+import { normal, plural } from "../comun/texto.js?v=0.9.1";
+import { html, pon } from "../comun/html.js?v=0.9.1";
 import { $, entero, porNombre, nombreFicha, pintar, aviso, abrirDialogo, cerrarDialogo, contador, actualizarContador, A,
-  C } from "./armazon.js?v=0.9.0";
-import { v, almacen, bib, textos } from "./estado.js?v=0.9.0";
+  C } from "./armazon.js?v=0.9.1";
+import { v, almacen, bib, textos } from "./estado.js?v=0.9.1";
 
 // ---------- Biblioteca ----------
 

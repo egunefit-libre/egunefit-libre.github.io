@@ -1,7 +1,7 @@
 // Edición del plan, sin pantallas: pesos, orden de los ejercicios, vídeos, topes y generar el plan que se envía.
-import { TOPES, ErrorPlan, tiene, validarPlan, numeroLargo } from "./formato.js?v=0.9.0";
-import { largo } from "../comun/texto.js?v=0.9.0";
-import { esFecha } from "../comun/fechas.js?v=0.9.0";
+import { TOPES, ErrorPlan, tiene, validarPlan, numeroLargo } from "./formato.js?v=0.9.1";
+import { largo } from "../comun/texto.js?v=0.9.1";
+import { esFecha } from "../comun/fechas.js?v=0.9.1";
 
 // Id al azar de 12 caracteres (personas, pautas).
 export function nuevoId() {

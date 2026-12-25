@@ -428,10 +428,24 @@ const franjaCopia = () => avisarCopia
       <button class="x" data-a="cerrarCopia" aria-label="Cerrar">✕</button></div>`
   : "";
 
-// Pasos de C2; abrir: qué hacer en el último, tras «Abre la app desde el icono».
-const pasosIphone = abrir => html`<div class="steps">
-      <div><span>Toca <span class="ico" aria-hidden="true">⬆</span> <b>Compartir</b>. Si no lo ves, está en el menú de la barra de direcciones (⋯ o ≡).</span></div>
-      <div><span>Elige <b>Añadir a pantalla de inicio</b>.</span></div>
+// Dibujos de los pasos de C2: los iconos de Safari de iOS 27.
+const icono = (trazo, clase = "") => html`<svg class="${clase}" viewBox="0 0 24 24" aria-hidden="true">${trazo}</svg>`;
+const MENU = html`<rect x="4" y="4" width="16" height="10" rx="2.5"/><path d="M4 17.5h16M4 21h10"/>`;
+const COMPARTIR = html`<path d="M8.5 9H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1.5M12 15V3M8.5 6.2 12 2.8l3.5 3.4"/>`;
+const MAS = html`<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>`;
+const ATRAS = html`<path d="m14.5 5-7 7 7 7"/>`;
+const RECARGAR = html`<path d="M19 12a7 7 0 1 1-2.2-5.1M17.5 3v4.2h-4.2"/>`;
+const PESTANAS = html`<rect x="4" y="8" width="12" height="12" rx="2.5"/><path d="M8.5 4H17a3 3 0 0 1 3 3v8.5"/>`;
+
+// Pasos de C2; abrir: qué hacer en el último, tras «Abre la app desde el icono». Los dibujos no son botones: el texto ya lo dice todo.
+const pasosIphone = abrir => html`<div class="steps ios">
+      <div><span>Abajo, a la izquierda de la dirección, toca ${icono(MENU, "en")} y luego ${icono(COMPARTIR, "en")} <b>Compartir</b>.
+        <span class="dib" aria-hidden="true"><i class="bola">${icono(ATRAS)}</i><i class="barra"><i class="aqui">${icono(MENU)}</i><span>${location.host}</span>${icono(RECARGAR)}</i><i class="bola">${icono(PESTANAS)}</i></span>
+        <small>¿Tu Safari es distinto? Compartir está a la vista o dentro de ⋯.</small></span></div>
+      <div><span>Elige <b>Añadir a pantalla de inicio</b>. Si no aparece, baja o toca <b>Ver más</b>.
+        <span class="dib" aria-hidden="true"><i class="fila">Añadir a pantalla de inicio ${icono(MAS)}</i></span></span></div>
+      <div><span>Deja activado <b>Abrir como app web</b> y toca <b>Añadir</b>.
+        <span class="dib" aria-hidden="true"><i class="fila">Abrir como app web <i class="int"></i></i></span></span></div>
       <div><span>Abre <b>${rama.nombre}</b> desde el icono${abrir}.</span></div>
     </div>`;
 
@@ -455,7 +469,7 @@ function pantallaInstalar(plan) {
     ${pasosIphone(". Tu plan ya estará dentro")}
     <button class="mbtn alt" data-a="seguir">Seguir en Safari</button>
     <p class="note c">Funciona, pero tu historial puede borrarse.</p>
-    <p class="note c">¿Ya la tienes instalada? <button class="lnk" data-a="copiar">Copia este enlace</button> y pégalo dentro de la app.</p>
+    <div class="note ya">¿Ya la tienes instalada? Pega dentro el enlace de tu plan.<button class="lnk" data-a="copiar">Copiar enlace</button></div>
   </div>`, {
     seguir: () => { rama.enSafari?.seguir(); llega(plan, false); },
     copiar: () => navigator.clipboard.writeText(location.href).then(

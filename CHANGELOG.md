@@ -4,6 +4,12 @@ Lo que cambia para quien usa EguneFit Libre, por versión
 ([Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versiones con [SemVer](https://semver.org/lang/es/): un
 cambio de formato que las apps anteriores no puedan abrir sube la versión mayor).
 
+## [Sin publicar]
+
+### Cambiado
+- En iPhone, los pasos para instalar la app llevan dibujos y siguen el Safari de iOS 27: dónde está «Compartir» y que hay
+  que dejar activado «Abrir como app web».
+
 ## [0.9.2] - 2026-12-25
 
 ### Añadido

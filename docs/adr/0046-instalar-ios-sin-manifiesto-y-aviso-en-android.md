@@ -15,4 +15,6 @@ En iPhone el icono abre la dirección con la que se instaló; en Android, Chrome
 - Ya instalada: `<data-claves>-instalar` = `{ instalada: true }`, clave aparte del estado (no viaja en la copia).
 
 ## Consecuencias
-Duda abierta: en iOS 26 Compartir puede estar en «···» (primer paso de C2).
+- Los pasos de C2 siguen el Safari de iOS 27: Compartir, en el menú a la izquierda de la dirección (guía de Apple), y
+  «Abrir como app web» activado (si no, el icono solo abre Safari). En iOS 26, ⋯ > Compartir: lo dice la línea de ayuda.
+- Sin comprobar en un iPhone de verdad: el dibujo del menú y el orden de la barra en iOS 27.
